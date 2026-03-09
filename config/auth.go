@@ -2,6 +2,7 @@ package config
 
 import (
 	"goravel/app/facades"
+	"goravel/app/models"
 )
 
 func init() {
@@ -30,14 +31,47 @@ func init() {
 		"guards": map[string]any{
 			"user": map[string]any{
 				"driver":   "jwt",
-				"provider": "user",
+				"provider": "users",
+			},
+			"super_admin": map[string]any{
+				"driver":   "jwt",
+				"provider": "super_admins",
+			},
+			"instructor": map[string]any{
+				"driver":   "jwt",
+				"provider": "instructors",
+			},
+			"tenant_teacher": map[string]any{
+				"driver":   "jwt",
+				"provider": "tenant_teachers",
+			},
+			"student": map[string]any{
+				"driver":   "jwt",
+				"provider": "students",
 			},
 		},
 
 		// Supported: "orm"
 		"providers": map[string]any{
-			"user": map[string]any{
+			"users": map[string]any{
 				"driver": "orm",
+				"model":  &models.User{},
+			},
+			"super_admins": map[string]any{
+				"driver": "orm",
+				"model":  &models.SuperAdmin{},
+			},
+			"instructors": map[string]any{
+				"driver": "orm",
+				"model":  &models.Instructor{},
+			},
+			"tenant_teachers": map[string]any{
+				"driver": "orm",
+				"model":  &models.TenantTeacher{},
+			},
+			"students": map[string]any{
+				"driver": "orm",
+				"model":  &models.Student{},
 			},
 		},
 	})

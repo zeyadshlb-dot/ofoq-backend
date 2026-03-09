@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ofoq API Documentation</title>
+    <meta
+      name="description"
+      content="Ofoq Platform – Complete API Reference for Super Admin, Instructors & Students"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ofoq: "#7c3aed",
+              ofoqDark: "#5b21b6",
+              ofoqLight: "#a78bfa",
+              ofoqBg: "#0f0a1a",
+              card: "#1a1128",
+              cardHover: "#231838",
+              border: "#2d2145",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+        scrollbar-width: thin;
+        scrollbar-color: #7c3aed #1a1128;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1128;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #7c3aed;
+        border-radius: 3px;
+      }
+      code,
+      pre {
+        font-family: "JetBrains Mono", monospace !important;
+      }
+      .method-get {
+        background: #059669;
+      }
+      .method-post {
+        background: #2563eb;
+      }
+      .method-put {
+        background: #d97706;
+      }
+      .method-delete {
+        background: #dc2626;
+      }
+      .ep-card {
+        transition: all 0.2s;
+      }
+      .ep-card:hover {
+        border-color: #7c3aed !important;
+        transform: translateY(-1px);
+      }
+      .ep-card .body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .ep-card.open .body {
+        max-height: 5000px;
+      }
+      .ep-card .arrow {
+        transition: transform 0.2s;
+      }
+      .ep-card.open .arrow {
+        transform: rotate(90deg);
+      }
+      .sidebar-link {
+        transition: all 0.15s;
+      }
+      .sidebar-link:hover,
+      .sidebar-link.active {
+        background: #231838;
+        color: #a78bfa;
+        border-left-color: #7c3aed;
+      }
+      #login-screen {
+        backdrop-filter: blur(20px);
+      }
+      .glow {
+        box-shadow: 0 0 60px rgba(124, 58, 237, 0.15);
+      }
+      pre {
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .copy-btn {
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .pre-wrap:hover .copy-btn {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="bg-ofoqBg text-gray-200 min-h-screen">
+    <!-- LOGIN SCREEN -->
+    <div
+      id="login-screen"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-ofoqBg/95"
+    >
+      <div
+        class="bg-card border border-border rounded-2xl p-8 w-full max-w-sm glow text-center"
+      >
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ofoq to-purple-500 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white"
+        >
+          أ
+        </div>
+        <h1 class="text-2xl font-bold text-white mb-1">Ofoq API Docs</h1>
+        <p class="text-gray-400 text-sm mb-6">
+          Enter password to access documentation
+        </p>
+        <input
+          id="pwd"
+          type="password"
+          placeholder="Password"
+          class="w-full bg-ofoqBg border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-ofoq mb-3"
+          onkeydown="if (event.key === 'Enter') doLogin();"
+        />
+        <button
+          onclick="doLogin()"
+          class="w-full bg-ofoq hover:bg-ofoqDark text-white font-semibold py-3 rounded-lg transition"
+        >
+          Unlock
+        </button>
+        <p id="login-err" class="text-red-400 text-sm mt-2 hidden">
+          Wrong password
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div id="app" class="hidden">
+      <!-- TOP BAR -->
+      <header
+        class="fixed top-0 left-0 right-0 h-14 bg-card/80 backdrop-blur border-b border-border z-40 flex items-center px-4 gap-3"
+      >
+        <button
+          onclick="
+            document
+              .getElementById('sidebar')
+              .classList.toggle('-translate-x-full')
+          "
+          class="lg:hidden text-gray-400 hover:text-white"
+        >
+          ☰
+        </button>
+        <div
+          class="w-8 h-8 rounded-lg bg-gradient-to-br from-ofoq to-purple-500 flex items-center justify-center text-sm font-bold text-white"
+        >
+          أ
+        </div>
+        <span class="font-bold text-white">Ofoq API</span>
+        <span class="text-xs bg-ofoq/20 text-ofoqLight px-2 py-0.5 rounded-full"
+          >v1.0</span
+        >
+        <div class="ml-auto flex items-center gap-2">
+          <span class="text-xs text-gray-500">Base URL:</span>
+          <code
+            class="text-xs bg-ofoqBg px-2 py-1 rounded text-ofoqLight border border-border"
+            >/api/v1</code
+          >
+        </div>
+      </header>
+
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="fixed top-14 left-0 bottom-0 w-64 bg-card border-r border-border overflow-y-auto z-30 transition-transform -translate-x-full lg:translate-x-0"
+      >
+        <nav class="py-4" id="nav"></nav>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="lg:ml-64 pt-14 min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 py-8" id="content"></div>
+      </main>
+    </div>
+
+    <script>
+      // AUTH
+      function doLogin() {
+        const p = document.getElementById("pwd").value;
+        if (p === "zeyad") {
+          document.getElementById("login-screen").classList.add("hidden");
+          document.getElementById("app").classList.remove("hidden");
+          localStorage.setItem("ofoq_auth", "1");
+          renderAll();
+        } else {
+          document.getElementById("login-err").classList.remove("hidden");
+        }
+      }
+      if (localStorage.getItem("ofoq_auth") === "1") {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        window.addEventListener("DOMContentLoaded", renderAll);
+      }
+
+      // DATA
+      const sections = [
+        { id: "overview", title: "🏠 Overview", icon: "🏠", endpoints: [] },
+        {
+          id: "super-admin",
+          title: "🛡️ Super Admin",
+          icon: "🛡️",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/auth/register",
+              s: "Register Super Admin",
+              auth: "None",
+              body: "phone, password, name",
+              res: "{ id, phone, name, role, created_at }",
+              status: 201,
+              curl: `curl -X POST {{base}}/auth/register \\
+  -H "Content-Type: application/json" \\
+  -d '{"phone":"01000000000","password":"admin123","name":"Zeyad Admin"}'`,
+            },
+            {
+              m: "POST",
+              p: "/auth/login",
+              s: "Login Super Admin",
+              auth: "None",
+              body: "phone, password",
+              res: "{ token, admin: { id, phone, name, role, last_login_at } }",
+              status: 200,
+              curl: `curl -X POST {{base}}/auth/login \\
+  -H "Content-Type: application/json" \\
+  -d '{"phone":"01000000000","password":"admin123"}'`,
+            },
+            {
+              m: "GET",
+              p: "/auth/me",
+              s: "Get Admin Profile",
+              auth: "super_admin",
+              body: "—",
+              res: "{ id, phone, name, role, last_login_at }",
+              status: 200,
+              curl: `curl {{base}}/auth/me -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/configs",
+              s: "List System Configs",
+              auth: "super_admin",
+              body: "—",
+              res: "[ { id, config_key, config_value, updated_by, created_at } ]",
+              status: 200,
+              curl: `curl {{base}}/configs -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/configs",
+              s: "Create Config",
+              auth: "super_admin",
+              body: "config_key, config_value",
+              res: "{ id, config_key, config_value, updated_by }",
+              status: 201,
+              curl: `curl -X POST {{base}}/configs -H "Authorization: Bearer TOKEN" \\
+  -d '{"config_key":"site_name","config_value":"Ofoq"}'`,
+            },
+            {
+              m: "PUT",
+              p: "/configs",
+              s: "Update Config",
+              auth: "super_admin",
+              body: "id, config_value",
+              res: "{ id, config_key, config_value }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/configs -H "Authorization: Bearer TOKEN" \\
+  -d '{"id":1,"config_value":"New Value"}'`,
+            },
+            {
+              m: "GET",
+              p: "/audit-logs",
+              s: "List Audit Logs",
+              auth: "super_admin",
+              body: "—",
+              res: "[ { id, admin_id, action, old_value, new_value, ip_address, created_at } ]",
+              status: 200,
+              curl: `curl {{base}}/audit-logs -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/versions",
+              s: "List System Versions",
+              auth: "None",
+              body: "—",
+              res: "[ { id, version_code, release_notes, is_critical, created_at } ]",
+              status: 200,
+              curl: `curl {{base}}/versions`,
+            },
+            {
+              m: "POST",
+              p: "/versions",
+              s: "Create Version",
+              auth: "super_admin",
+              body: "version_code, release_notes, is_critical",
+              res: "{ id, version_code, release_notes, is_critical }",
+              status: 201,
+              curl: `curl -X POST {{base}}/versions -H "Authorization: Bearer TOKEN" \\
+  -d '{"version_code":"v1.2","release_notes":"Bug fixes","is_critical":false}'`,
+            },
+            {
+              m: "GET",
+              p: "/errors",
+              s: "List System Errors (MongoDB)",
+              auth: "super_admin",
+              body: "—",
+              res: "[ { error_type, message, stack_trace, created_at } ]",
+              status: 200,
+              curl: `curl {{base}}/errors -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/payouts",
+              s: "List All Payouts",
+              auth: "super_admin",
+              body: "?status=pending",
+              res: "[ { id, instructor_id, requested_amount, payout_method, status, processed_at } ]",
+              status: 200,
+              curl: `curl "{{base}}/payouts?status=pending" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payouts/{id}/approve",
+              s: "Approve Payout",
+              auth: "super_admin",
+              body: "—",
+              res: '{ id, status:"transferred", processed_at }',
+              status: 200,
+              curl: `curl -X POST {{base}}/payouts/1/approve -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payouts/{id}/reject",
+              s: "Reject Payout",
+              auth: "super_admin",
+              body: "notes",
+              res: '{ id, status:"rejected", admin_notes, processed_at }',
+              status: 200,
+              curl: `curl -X POST {{base}}/payouts/1/reject -H "Authorization: Bearer TOKEN" \\
+  -d '{"notes":"Invalid bank info"}'`,
+            },
+          ],
+        },
+        {
+          id: "instructor",
+          title: "👨‍🏫 Instructor (المدرس)",
+          icon: "👨‍🏫",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/instructor/register",
+              s: "Register Instructor",
+              auth: "None",
+              body: "phone, password, name, national_id",
+              res: "{ id, phone, name, national_id, status }",
+              status: 201,
+              curl: `curl -X POST {{base}}/instructor/register \\
+  -d '{"phone":"01111111111","password":"pass123","name":"Ahmed","national_id":"29901011234567"}'`,
+            },
+            {
+              m: "POST",
+              p: "/instructor/login",
+              s: "Login Instructor",
+              auth: "None",
+              body: "phone, password",
+              res: "{ token, instructor: {...} }",
+              status: 200,
+              curl: `curl -X POST {{base}}/instructor/login \\
+  -d '{"phone":"01111111111","password":"pass123"}'`,
+            },
+            {
+              m: "GET",
+              p: "/instructor/me",
+              s: "Instructor Profile",
+              auth: "instructor",
+              body: "—",
+              res: "{ id, phone, name, national_id, status }",
+              status: 200,
+              curl: `curl {{base}}/instructor/me -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/tenants",
+              s: "List My Tenants",
+              auth: "instructor",
+              body: "—",
+              res: "{ data: [ { id, slug, name, platform_type, max_devices } ] }",
+              status: 200,
+              curl: `curl {{base}}/tenants -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/tenants",
+              s: "Create Tenant",
+              auth: "instructor",
+              body: "name, slug, platform_type",
+              res: "{ data: { id, slug, name, platform_type } }",
+              status: 201,
+              curl: `curl -X POST {{base}}/tenants -H "Authorization: Bearer TOKEN" \\
+  -d '{"name":"My Academy","slug":"my-academy","platform_type":"solo"}'`,
+            },
+            {
+              m: "GET",
+              p: "/tenants/layout",
+              s: "Get UI Layout (Mongo)",
+              auth: "None",
+              body: "?slug=my-academy",
+              res: "{ tenant_slug, hero_title, colors, ... }",
+              status: 200,
+              curl: `curl "{{base}}/tenants/layout?slug=my-academy"`,
+            },
+            {
+              m: "POST",
+              p: "/tenants/layout",
+              s: "Create UI Layout (Mongo)",
+              auth: "instructor",
+              body: "slug, theme (JSON object)?, pages (JSON array of {name, blocks})?",
+              res: "{ id, tenant_slug, theme, pages }",
+              status: 201,
+              curl: `curl -X POST {{base}}/tenants/layout -H "Authorization: Bearer TOKEN" \\\\
+  -d '{"slug":"my-academy","theme":{"primary":"#007bff","font":"Outfit"},"pages":[{"name":"Home","blocks":[{"type":"hero","order":0,"props":{"title":"مرحبا"}}]}]}'`,
+            },
+            {
+              m: "PUT",
+              p: "/tenants/layout",
+              s: "Update UI Layout (Mongo)",
+              auth: "instructor",
+              body: "slug, theme (JSON object)?, pages (JSON array of {name, blocks})?",
+              res: "{ id, tenant_slug, theme, pages }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/tenants/layout -H "Authorization: Bearer TOKEN" \\\\
+  -d '{"slug":"my-academy","theme":{"primary":"#ff5722","font":"Cairo"},"pages":[{"name":"Home","blocks":[{"type":"hero","order":0,"props":{"title":"Welcome"}}]}]}'`,
+            },
+            {
+              m: "GET",
+              p: "/tenants/financial-agreement",
+              s: "Get Financial Agreement",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: "{ tenant_id, free_storage_gb, ofoq_commission_percentage, custom_gb_price }",
+              status: 200,
+              curl: `curl "{{base}}/tenants/financial-agreement?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "PUT",
+              p: "/tenants/financial-agreement",
+              s: "Update Financial Agreement",
+              auth: "instructor",
+              body: "tenant_id, free_storage_gb?, ofoq_commission_percentage?, custom_gb_price?",
+              res: "{ ...updated agreement }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/tenants/financial-agreement -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"free_storage_gb":5,"ofoq_commission_percentage":10}'`,
+            },
+            {
+              m: "GET",
+              p: "/teachers",
+              s: "List Teachers",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: "[ { id, tenant_id, name, phone, revenue_share_percentage, status } ]",
+              status: 200,
+              curl: `curl "{{base}}/teachers?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/teachers",
+              s: "Add Teacher",
+              auth: "instructor",
+              body: "tenant_id, name, phone, password, share",
+              res: "{ id, name, phone, revenue_share_percentage }",
+              status: 201,
+              curl: `curl -X POST {{base}}/teachers -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"name":"Sara","phone":"0122","password":"t123","share":"30"}'`,
+            },
+            {
+              m: "GET",
+              p: "/stages",
+              s: "List Educational Stages",
+              auth: "None",
+              body: "?tenant_id=1",
+              res: "[ { id, name, short_description, full_image_url, order_index, status } ]",
+              status: 200,
+              curl: `curl "{{base}}/stages?tenant_id=1"`,
+            },
+            {
+              m: "POST",
+              p: "/stages",
+              s: "Create Stage (multipart)",
+              auth: "instructor",
+              body: "tenant_id, name, short_description?, image (file), order_index?",
+              res: "{ id, name, full_image_url, ... }",
+              status: 201,
+              curl: `curl -X POST {{base}}/stages -H "Authorization: Bearer TOKEN" \\
+  -F "tenant_id=1" -F "name=Grade 1" -F "image=@photo.jpg"`,
+            },
+            {
+              m: "PUT",
+              p: "/stages/{id}",
+              s: "Update Stage",
+              auth: "instructor",
+              body: "name?, short_description?, image?, order_index?, status?",
+              res: "{ ...updated stage }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/stages/1 -H "Authorization: Bearer TOKEN" \\
+  -F "name=Grade 2"`,
+            },
+            {
+              m: "DELETE",
+              p: "/stages/{id}",
+              s: "Delete Stage",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Stage deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/stages/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/students",
+              s: "List Students",
+              auth: "instructor",
+              body: "?tenant_id=1&stage_id=1",
+              res: "[ { id, name, phone, status, balance, ... } ]",
+              status: 200,
+              curl: `curl "{{base}}/students?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "PUT",
+              p: "/students/{id}",
+              s: "Update Student",
+              auth: "instructor",
+              body: "name?, status? (active/suspended)",
+              res: "{ ...updated student }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/students/5 -H "Authorization: Bearer TOKEN" -d '{"status":"suspended"}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/students/{id}",
+              s: "Delete Student",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Student deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/students/5 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/students/devices",
+              s: "List Student Devices",
+              auth: "instructor",
+              body: "?student_id=5",
+              res: "[ { id, device_fingerprint, device_name, device_type, last_login_at } ]",
+              status: 200,
+              curl: `curl "{{base}}/students/devices?student_id=5" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "DELETE",
+              p: "/students/devices/{id}",
+              s: "Remove Device",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Device removed successfully" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/students/devices/3 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payouts/request",
+              s: "Request Payout",
+              auth: "instructor",
+              body: "amount",
+              res: '{ id, requested_amount, payout_method, status:"pending" }',
+              status: 200,
+              curl: `curl -X POST {{base}}/payouts/request -H "Authorization: Bearer TOKEN" \\
+  -d '{"amount":"500"}'`,
+            },
+            {
+              m: "POST",
+              p: "/vouchers/batch",
+              s: "Create Voucher Batch",
+              auth: "instructor",
+              body: "tenant_id, batch_name, quantity, value",
+              res: "{ id, batch_name, quantity, value_per_voucher }",
+              status: 201,
+              curl: `curl -X POST {{base}}/vouchers/batch -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"batch_name":"Library X","quantity":50,"value":"100"}'`,
+            },
+            {
+              m: "GET",
+              p: "/vouchers/batches",
+              s: "List Batches",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: "[ { id, batch_name, quantity, value_per_voucher } ]",
+              status: 200,
+              curl: `curl "{{base}}/vouchers/batches?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/whatsapp/connect",
+              s: "Connect WhatsApp",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: '{ instance: {...}, qrcode: "base64..." }',
+              status: 200,
+              curl: `curl "{{base}}/whatsapp/connect?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/whatsapp/status",
+              s: "WhatsApp Status",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: "{ id, instance_name, status, connected_phone }",
+              status: 200,
+              curl: `curl "{{base}}/whatsapp/status?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "DELETE",
+              p: "/whatsapp/disconnect",
+              s: "Disconnect WhatsApp",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: '{ message: "WhatsApp session disconnected" }',
+              status: 200,
+              curl: `curl -X DELETE "{{base}}/whatsapp/disconnect?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+          ],
+        },
+        {
+          id: "courses",
+          title: "📚 Courses & Lessons",
+          icon: "📚",
+          endpoints: [
+            {
+              m: "GET",
+              p: "/courses",
+              s: "List Courses",
+              auth: "None",
+              body: "?tenant_id=1&educational_stage_id=1&status=active",
+              res: "[ { id, title, description, full_image_url, pricing_type, price, discount_price, chapters_count, status } ]",
+              status: 200,
+              curl: `curl "{{base}}/courses?tenant_id=1&educational_stage_id=1"`,
+            },
+            {
+              m: "GET",
+              p: "/courses/{id}",
+              s: "Show Course (with chapters & lessons)",
+              auth: "None",
+              body: "—",
+              res: "{ id, title, ..., chapters: [{ id, title, lessons: [{...}], lesson_count }], chapters_count }",
+              status: 200,
+              curl: `curl {{base}}/courses/1`,
+            },
+            {
+              m: "POST",
+              p: "/courses",
+              s: "Create Course (multipart)",
+              auth: "instructor",
+              body: "tenant_id, educational_stage_id, title, description?, image? (file), external_link?, pricing_type (free/paid), price?, discount_price?, order_index?, status?",
+              res: "{ id, title, full_image_url, ... }",
+              status: 201,
+              curl: `curl -X POST {{base}}/courses -H "Authorization: Bearer TOKEN" \\
+  -F "tenant_id=1" -F "educational_stage_id=1" -F "title=Math 101" -F "pricing_type=paid" -F "price=200"`,
+            },
+            {
+              m: "PUT",
+              p: "/courses/{id}",
+              s: "Update Course",
+              auth: "instructor",
+              body: "title?, description?, image?, pricing_type?, price?, discount_price?, status?, educational_stage_id?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/courses/1 -H "Authorization: Bearer TOKEN" -F "title=Math 102"`,
+            },
+            {
+              m: "DELETE",
+              p: "/courses/{id}",
+              s: "Delete Course",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Course deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/courses/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/chapters",
+              s: "Create Chapter",
+              auth: "instructor",
+              body: "course_id, title, description?, order_index?, status?",
+              res: "{ id, course_id, title, order_index }",
+              status: 201,
+              curl: `curl -X POST {{base}}/chapters -H "Authorization: Bearer TOKEN" \\
+  -d '{"course_id":1,"title":"Chapter 1"}'`,
+            },
+            {
+              m: "PUT",
+              p: "/chapters/{id}",
+              s: "Update Chapter",
+              auth: "instructor",
+              body: "title?, description?, order_index?, status?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/chapters/1 -H "Authorization: Bearer TOKEN" -d '{"title":"Ch 1 Updated"}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/chapters/{id}",
+              s: "Delete Chapter",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Chapter deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/chapters/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/chapters/reorder",
+              s: "Reorder Chapters",
+              auth: "instructor",
+              body: "[ { id, order_index } ]",
+              res: '{ message: "Chapters reordered" }',
+              status: 200,
+              curl: `curl -X POST {{base}}/chapters/reorder -H "Authorization: Bearer TOKEN" \\
+  -d '[{"id":1,"order_index":0},{"id":2,"order_index":1}]'`,
+            },
+            {
+              m: "POST",
+              p: "/lessons",
+              s: "Create Lesson",
+              auth: "instructor",
+              body: "chapter_id, title, type (video/pdf/exam), video_url?, video_duration_seconds?, pdf (file)?, exam_id?, order_index?, is_free_preview?, status?",
+              res: "{ id, title, type, ... }",
+              status: 201,
+              curl: `curl -X POST {{base}}/lessons -H "Authorization: Bearer TOKEN" \\
+  -d '{"chapter_id":1,"title":"Lesson 1","type":"video","video_url":"https://..."}'`,
+            },
+            {
+              m: "PUT",
+              p: "/lessons/{id}",
+              s: "Update Lesson",
+              auth: "instructor",
+              body: "title?, video_url?, pdf (file)?, order_index?, status?, is_free_preview?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/lessons/1 -H "Authorization: Bearer TOKEN" -d '{"title":"Updated"}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/lessons/{id}",
+              s: "Delete Lesson",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Lesson deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/lessons/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/lessons/reorder",
+              s: "Reorder Lessons",
+              auth: "instructor",
+              body: "[ { id, order_index } ]",
+              res: '{ message: "Lessons reordered" }',
+              status: 200,
+              curl: `curl -X POST {{base}}/lessons/reorder -H "Authorization: Bearer TOKEN" \\
+  -d '[{"id":1,"order_index":0}]'`,
+            },
+          ],
+        },
+        {
+          id: "exams",
+          title: "📝 Exams System",
+          icon: "📝",
+          endpoints: [
+            {
+              m: "GET",
+              p: "/exams",
+              s: "List Exams",
+              auth: "None",
+              body: "?tenant_id=1",
+              res: "[ { id, title, duration_minutes, max_attempts, passing_score, questions_count, attempts_count, status } ]",
+              status: 200,
+              curl: `curl "{{base}}/exams?tenant_id=1"`,
+            },
+            {
+              m: "GET",
+              p: "/exams/{id}",
+              s: "Show Exam (with questions & answers)",
+              auth: "None",
+              body: "—",
+              res: "{ id, title, ..., questions: [{ id, type, question_text, options, correct_answer, points }] }",
+              status: 200,
+              curl: `curl {{base}}/exams/1`,
+            },
+            {
+              m: "POST",
+              p: "/exams",
+              s: "Create Exam",
+              auth: "instructor",
+              body: "tenant_id, title, description?, duration_minutes?, max_attempts?, passing_score?, shuffle_questions?, shuffle_options?, show_correct_answers?, show_score_after_submit?, status?",
+              res: "{ id, title, ... }",
+              status: 201,
+              curl: `curl -X POST {{base}}/exams -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"title":"Quiz 1","duration_minutes":30,"passing_score":60}'`,
+            },
+            {
+              m: "PUT",
+              p: "/exams/{id}",
+              s: "Update Exam",
+              auth: "instructor",
+              body: "title?, description?, duration_minutes?, max_attempts?, passing_score?, shuffle_questions?, shuffle_options?, status?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/exams/1 -H "Authorization: Bearer TOKEN" -d '{"title":"Quiz 1 v2"}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/exams/{id}",
+              s: "Delete Exam",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Exam deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/exams/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/exam-questions",
+              s: "Add Question (multipart)",
+              auth: "instructor",
+              body: "exam_id, type (mcq/true_false/short_answer/ordering/matching/fill_blank), question_text, options_json?, correct_answer, points?, explanation?, question_image? (file), order_index?",
+              res: "{ id, type, question_text, options, ... }",
+              status: 201,
+              curl: `curl -X POST {{base}}/exam-questions -H "Authorization: Bearer TOKEN" \\
+  -d '{"exam_id":1,"type":"mcq","question_text":"1+1=?","options_json":"[{\\"id\\":\\"a\\",\\"text\\":\\"2\\",\\"is_correct\\":true},{\\"id\\":\\"b\\",\\"text\\":\\"3\\"}]","correct_answer":"a"}'`,
+            },
+            {
+              m: "PUT",
+              p: "/exam-questions/{id}",
+              s: "Update Question",
+              auth: "instructor",
+              body: "question_text?, type?, options_json?, correct_answer?, points?, explanation?, question_image?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/exam-questions/1 -H "Authorization: Bearer TOKEN" -d '{"points":5}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/exam-questions/{id}",
+              s: "Delete Question",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Question deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/exam-questions/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/exam-questions/bulk",
+              s: "Bulk Add Questions",
+              auth: "instructor",
+              body: "[ { exam_id, type, question_text, options_json, correct_answer, points, explanation } ]",
+              res: '{ message: "N questions created", questions: [...] }',
+              status: 201,
+              curl: `curl -X POST {{base}}/exam-questions/bulk -H "Authorization: Bearer TOKEN" \\
+  -d '[{"exam_id":1,"type":"true_false","question_text":"Earth is flat","correct_answer":"false","points":2}]'`,
+            },
+            {
+              m: "GET",
+              p: "/exams/{id}/results",
+              s: "Exam Results & Analytics",
+              auth: "instructor",
+              body: "—",
+              res: "{ exam details + all student attempts }",
+              status: 200,
+              curl: `curl {{base}}/exams/1/results -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/exam-attempts/{id}",
+              s: "Student Attempt Details",
+              auth: "instructor",
+              body: "—",
+              res: "{ attempt details with answers }",
+              status: 200,
+              curl: `curl {{base}}/exam-attempts/1 -H "Authorization: Bearer TOKEN"`,
+            },
+          ],
+        },
+        {
+          id: "student",
+          title: "🎓 Student (الطالب)",
+          icon: "🎓",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/student/register",
+              s: "Register Student",
+              auth: "None",
+              body: "tenant_id, stage_id, name, phone, password, custom_data? (JSON string)",
+              res: "{ id, name, phone, tenant_id, status }",
+              status: 201,
+              curl: `curl -X POST {{base}}/student/register \\
+  -d '{"tenant_id":1,"stage_id":1,"name":"Ali","phone":"0155","password":"s123"}'`,
+            },
+            {
+              m: "POST",
+              p: "/student/login",
+              s: "Login Student",
+              auth: "None",
+              body: "tenant_id, phone, password, device_fingerprint, device_name, device_type?",
+              res: "{ token, student: {...} }",
+              status: 200,
+              curl: `curl -X POST {{base}}/student/login \\
+  -d '{"tenant_id":1,"phone":"0155","password":"s123","device_fingerprint":"abc123","device_name":"iPhone 15"}'`,
+            },
+            {
+              m: "GET",
+              p: "/student/me",
+              s: "Student Profile",
+              auth: "student",
+              body: "—",
+              res: "{ id, name, phone, balance, status, ... }",
+              status: 200,
+              curl: `curl {{base}}/student/me -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/courses/enroll",
+              s: "Enroll in Course",
+              auth: "student",
+              body: "course_id",
+              res: '{ message: "Enrolled successfully", enrollment: {...} }',
+              status: 201,
+              curl: `curl -X POST {{base}}/courses/enroll -H "Authorization: Bearer TOKEN" \\
+  -d '{"course_id":1}'`,
+            },
+            {
+              m: "POST",
+              p: "/lessons/progress",
+              s: "Track Lesson Progress",
+              auth: "student",
+              body: "lesson_id, progress_seconds?, is_completed?",
+              res: "{ id, student_id, lesson_id, progress_seconds, is_completed }",
+              status: 200,
+              curl: `curl -X POST {{base}}/lessons/progress -H "Authorization: Bearer TOKEN" \\
+  -d '{"lesson_id":1,"progress_seconds":120,"is_completed":true}'`,
+            },
+            {
+              m: "POST",
+              p: "/exams/start",
+              s: "Start Exam",
+              auth: "student",
+              body: "exam_id",
+              res: "{ attempt_id, questions (no answers), remaining_seconds, ... }",
+              status: 200,
+              curl: `curl -X POST {{base}}/exams/start -H "Authorization: Bearer TOKEN" -d '{"exam_id":1}'`,
+            },
+            {
+              m: "POST",
+              p: "/exams/answer",
+              s: "Answer Question",
+              auth: "student",
+              body: "attempt_id, question_id, answer_text?, answer_json?",
+              res: '{ message: "Answer saved", answer: {...} }',
+              status: 200,
+              curl: `curl -X POST {{base}}/exams/answer -H "Authorization: Bearer TOKEN" \\
+  -d '{"attempt_id":1,"question_id":1,"answer_text":"a"}'`,
+            },
+            {
+              m: "POST",
+              p: "/exams/submit",
+              s: "Submit Exam",
+              auth: "student",
+              body: "attempt_id",
+              res: "{ attempt_id, score, total_points, percentage, passed, answers?: [...] }",
+              status: 200,
+              curl: `curl -X POST {{base}}/exams/submit -H "Authorization: Bearer TOKEN" -d '{"attempt_id":1}'`,
+            },
+            {
+              m: "POST",
+              p: "/vouchers/charge",
+              s: "Charge Voucher",
+              auth: "student",
+              body: "code",
+              res: '{ message: "Voucher charged successfully", value: 100 }',
+              status: 200,
+              curl: `curl -X POST {{base}}/vouchers/charge -H "Authorization: Bearer TOKEN" \\
+  -d '{"code":"A1B2-C3-D4"}'`,
+            },
+          ],
+        },
+        {
+          id: "teacher",
+          title: "👩‍🏫 Teacher (المعلم)",
+          icon: "👩‍🏫",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/teacher/login",
+              s: "Login Teacher",
+              auth: "None",
+              body: "phone, password",
+              res: "{ token, teacher: { id, tenant_id, name, phone, revenue_share_percentage } }",
+              status: 200,
+              curl: `curl -X POST {{base}}/teacher/login \\
+  -d '{"phone":"01222","password":"t123"}'`,
+            },
+          ],
+        },
+        {
+          id: "videos",
+          title: "🎬 Video System & SSE",
+          icon: "🎬",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/videos/upload",
+              s: "Upload Video (multipart)",
+              auth: "instructor",
+              body: "tenant_id, video (file MP4), lesson_id?",
+              res: '{ message, video_id, status:"pending", stream_url, status_url }',
+              status: 200,
+              curl: `curl -X POST {{base}}/videos/upload -H "Authorization: Bearer TOKEN" \\
+  -F "tenant_id=1" -F "video=@lecture.mp4" -F "lesson_id=5"`,
+            },
+            {
+              m: "GET",
+              p: "/videos/{video_id}/status",
+              s: "Get Video Status (Polling)",
+              auth: "None",
+              body: "—",
+              res: "{ video_id, status, progress, original_name, duration_seconds, file_size_bytes, video_url, error_message }",
+              status: 200,
+              curl: `curl {{base}}/videos/abc-123/status`,
+            },
+            {
+              m: "GET",
+              p: "/videos",
+              s: "List Videos",
+              auth: "None",
+              body: "?tenant_id=1",
+              res: "[ { video_id, status, progress, original_name, ... } ]",
+              status: 200,
+              curl: `curl "{{base}}/videos?tenant_id=1"`,
+            },
+            {
+              m: "DELETE",
+              p: "/videos/{video_id}",
+              s: "Delete Video",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Video deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/videos/abc-123 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/videos/{video_id}/stream",
+              s: "SSE Video Progress Stream",
+              auth: "None",
+              body: "—",
+              res: "Server-Sent Events: data: { video_id, status, progress, url?, error? }",
+              status: 200,
+              curl: `curl -N {{base}}/videos/abc-123/stream`,
+            },
+          ],
+        },
+        {
+          id: "schedules",
+          title: "📅 Course Schedules",
+          icon: "📅",
+          endpoints: [
+            {
+              m: "GET",
+              p: "/schedules",
+              s: "Get Weekly Schedule",
+              auth: "None",
+              body: "?tenant_id=1&educational_stage_id=1",
+              res: "{ tenant_id, educational_stage_id, schedule: { saturday: [...], sunday: [...], ... } }",
+              status: 200,
+              curl: `curl "{{base}}/schedules?tenant_id=1&educational_stage_id=1"`,
+            },
+            {
+              m: "POST",
+              p: "/schedules",
+              s: "Create Schedule Entry",
+              auth: "instructor",
+              body: "tenant_id, educational_stage_id, course_id, day_of_week, start_time?, end_time?, instructor_name?, location?, order_index?, status?",
+              res: "{ id, course_id, day_of_week, start_time, end_time }",
+              status: 201,
+              curl: `curl -X POST {{base}}/schedules -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"educational_stage_id":1,"course_id":1,"day_of_week":"sunday","start_time":"09:00","end_time":"10:00"}'`,
+            },
+            {
+              m: "PUT",
+              p: "/schedules/{id}",
+              s: "Update Schedule",
+              auth: "instructor",
+              body: "day_of_week?, start_time?, end_time?, instructor_name?, location?, status?, course_id?",
+              res: "{ ...updated }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/schedules/1 -H "Authorization: Bearer TOKEN" -d '{"start_time":"10:00"}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/schedules/{id}",
+              s: "Delete Schedule Entry",
+              auth: "instructor",
+              body: "—",
+              res: '{ message: "Schedule entry deleted" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/schedules/1 -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/schedules/auto-generate",
+              s: "Auto-Generate Schedule",
+              auth: "instructor",
+              body: 'tenant_id, educational_stage_id, clear_existing? (default true), default_start_time? ("09:00"), lesson_duration_minutes? (60)',
+              res: '{ message: "Auto-generated N schedule entries", schedules: [...] }',
+              status: 201,
+              curl: `curl -X POST {{base}}/schedules/auto-generate -H "Authorization: Bearer TOKEN" \\
+  -d '{"tenant_id":1,"educational_stage_id":1,"default_start_time":"08:00","lesson_duration_minutes":45}'`,
+            },
+          ],
+        },
+        {
+          id: "webhooks",
+          title: "🔗 Webhooks",
+          icon: "🔗",
+          endpoints: [
+            {
+              m: "POST",
+              p: "/webhooks/whatsapp",
+              s: "WhatsApp Webhook (Evolution API)",
+              auth: "None",
+              body: "{ event, instance, data: { state?, jid? } }",
+              res: '{ message: "Webhook processed" }',
+              status: 200,
+              curl: `curl -X POST {{base}}/webhooks/whatsapp \\
+  -d '{"event":"connection.update","instance":"wa_my-academy_1","data":{"state":"open"}}'`,
+            },
+          ],
+        },
+        {
+          id: "ai-wallet",
+          title: "🤖 AI Wallet System",
+          icon: "🤖",
+          endpoints: [
+            {
+              m: "GET",
+              p: "/ai/packages",
+              s: "List All Packages",
+              auth: "instructor",
+              body: "—",
+              res: "[ { id, name, points_count, price_in_qirsh, is_active } ]",
+              status: 200,
+              curl: `curl "{{base}}/ai/packages" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/ai/packages",
+              s: "Create Package (Admin)",
+              auth: "super_admin",
+              body: "name, points_count, price_in_qirsh, is_active?",
+              res: "{ id, name, points_count, price_in_qirsh, is_active }",
+              status: 201,
+              curl: `curl -X POST {{base}}/ai/packages -H "Authorization: Bearer ADMIN_TOKEN" \\\\
+  -d '{"name":"باقة 100 نقطة","points_count":100,"price_in_qirsh":5000}'`,
+            },
+            {
+              m: "PUT",
+              p: "/ai/packages/{id}",
+              s: "Update Package (Admin)",
+              auth: "super_admin",
+              body: "name?, points_count?, price_in_qirsh?, is_active?",
+              res: "{ ...updated package }",
+              status: 200,
+              curl: `curl -X PUT {{base}}/ai/packages/1 -H "Authorization: Bearer ADMIN_TOKEN" \\\\
+  -d '{"is_active":false}'`,
+            },
+            {
+              m: "POST",
+              p: "/ai/admin/add-points",
+              s: "Add Points Manually (Admin)",
+              auth: "super_admin",
+              body: "tenant_id, points, description?",
+              res: "{ tenant_id, points_added, updated_balance, description }",
+              status: 200,
+              curl: `curl -X POST {{base}}/ai/admin/add-points -H "Authorization: Bearer ADMIN_TOKEN" \\\\
+  -d '{"tenant_id":1,"points":500,"description":"هدية ترحيبية"}'`,
+            },
+            {
+              m: "POST",
+              p: "/ai/admin/deduct-points",
+              s: "Deduct Points Manually (Admin)",
+              auth: "super_admin",
+              body: "tenant_id, points, description?",
+              res: "{ tenant_id, points_deducted, updated_balance, description }",
+              status: 200,
+              curl: `curl -X POST {{base}}/ai/admin/deduct-points -H "Authorization: Bearer ADMIN_TOKEN" \\\\
+  -d '{"tenant_id":1,"points":50,"description":"تصحيح رصيد"}'`,
+            },
+            {
+              m: "GET",
+              p: "/ai/admin/wallets",
+              s: "List All Wallets (Admin)",
+              auth: "super_admin",
+              body: "—",
+              res: "[ { id, tenant_id, balance, total_consumed } ]",
+              status: 200,
+              curl: `curl "{{base}}/ai/admin/wallets" -H "Authorization: Bearer ADMIN_TOKEN"`,
+            },
+            {
+              m: "DELETE",
+              p: "/ai/packages/{id}",
+              s: "Delete Package (Admin)",
+              auth: "super_admin",
+              body: "—",
+              res: '{ message: "تم حذف الباقة بنجاح" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/ai/packages/1 -H "Authorization: Bearer ADMIN_TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/ai/balance",
+              s: "Get Balance & Ledger (Paginated)",
+              auth: "instructor",
+              body: "?tenant_id=1&page=1&per_page=20",
+              res: "{ wallet: {...}, transactions: [...], pagination: { page, per_page, total } }",
+              status: 200,
+              curl: `curl "{{base}}/ai/balance?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/ai/packages/available",
+              s: "List Available Packages",
+              auth: "instructor",
+              body: "—",
+              res: "[ { id, name, points_count, price_in_qirsh } ]",
+              status: 200,
+              curl: `curl "{{base}}/ai/packages/available" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/ai/purchase",
+              s: "Purchase Package (Mock)",
+              auth: "instructor",
+              body: "tenant_id, package_id",
+              res: '{ message: "تم شراء الباقة بنجاح", package: {...}, updated_balance: 100 }',
+              status: 200,
+              curl: `curl -X POST {{base}}/ai/purchase -H "Authorization: Bearer TOKEN" \\\\
+  -d '{"tenant_id":1,"package_id":1}'`,
+            },
+          ],
+        },
+        {
+          id: "payment-gateways",
+          title: "💳 Payment Gateway System",
+          icon: "💳",
+          endpoints: [
+            {
+              m: "GET",
+              p: "/payments/gateways",
+              s: "List All Gateways (Admin)",
+              auth: "super_admin",
+              body: "—",
+              res: "[ { gateway_id, name, logo, is_active, config_schema, request_template, webhook_config } ]",
+              status: 200,
+              curl: `curl "{{base}}/payments/gateways" -H "Authorization: Bearer ADMIN_TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payments/gateways",
+              s: "Create/Update Gateway (Admin)",
+              auth: "super_admin",
+              body: '{ gateway_id, name, logo, is_active, config_schema: [{key, label, type, is_required}], request_template: {auth_url, payment_url, body_structure: {"amount": "{{AMOUNT}}"}}, webhook_config: {signature_header, hash_algorithm} }',
+              res: "{ ...gateway object }",
+              status: 200,
+              curl: `curl -X POST {{base}}/payments/gateways -H "Authorization: Bearer ADMIN_TOKEN" -H "Content-Type: application/json" \\\\
+  -d '{"gateway_id":"paymob_egypt","name":"Paymob Egypt","logo":"https://paymob.com/logo.png","is_active":true,"config_schema":[{"key":"api_key","label":"API Key","type":"string","is_required":true},{"key":"integration_id","label":"Integration ID","type":"string","is_required":true},{"key":"hmac_secret","label":"HMAC Secret","type":"string","is_required":true}],"request_template":{"auth_url":"https://accept.paymob.com/api/auth/tokens","auth_method":"POST","auth_body":{"api_key":"{{TENANT_API_KEY}}"},"auth_token_path":"token","payment_url":"https://accept.paymob.com/api/ecommerce/orders","payment_method":"POST","payment_headers":{"Authorization":"Bearer {{TENANT_TOKEN}}"},"body_structure":{"amount_cents":"{{AMOUNT}}","merchant_order_id":"{{ORDER_ID}}"},"response_url_path":"payment_url"},"webhook_config":{"signature_header":"X-Paymob-Signature","hash_algorithm":"hmac_sha512","secret_field":"hmac_secret","verify_method":"raw_body","success_field":"obj.success","success_value":"true","order_id_field":"obj.order.merchant_order_id","amount_field":"obj.amount_cents"}}'`,
+            },
+            {
+              m: "DELETE",
+              p: "/payments/gateways/{gateway_id}",
+              s: "Delete Gateway (Admin)",
+              auth: "super_admin",
+              body: "—",
+              res: '{ message: "تم حذف البوابة بنجاح" }',
+              status: 200,
+              curl: `curl -X DELETE {{base}}/payments/gateways/paymob_egypt -H "Authorization: Bearer ADMIN_TOKEN"`,
+            },
+            {
+              m: "GET",
+              p: "/payments/gateways/available",
+              s: "List Available Gateways (Instructor)",
+              auth: "instructor",
+              body: "—",
+              res: "[ { gateway_id, name, logo, config_schema } ]",
+              status: 200,
+              curl: `curl "{{base}}/payments/gateways/available" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payments/tenant-gateways",
+              s: "Configure Gateway (Instructor)",
+              auth: "instructor",
+              body: 'tenant_id, gateway_id, credentials (JSON string e.g. \'{"api_key":"sk_live_...","integration_id":"12345","hmac_secret":"abc"}\')',
+              res: "{ tenant_id, gateway_id, is_active, configured: true }",
+              status: 200,
+              curl: `curl -X POST {{base}}/payments/tenant-gateways -H "Authorization: Bearer TOKEN" \\\\
+  -d 'tenant_id=1&gateway_id=paymob_egypt&credentials={"api_key":"sk_live_xxx","integration_id":"12345","hmac_secret":"abc123"}'`,
+            },
+            {
+              m: "GET",
+              p: "/payments/tenant-gateways",
+              s: "List My Gateways (Instructor)",
+              auth: "instructor",
+              body: "?tenant_id=1",
+              res: "[ { id, tenant_id, gateway_id, is_active, configured } ]",
+              status: 200,
+              curl: `curl "{{base}}/payments/tenant-gateways?tenant_id=1" -H "Authorization: Bearer TOKEN"`,
+            },
+            {
+              m: "POST",
+              p: "/payments/initiate",
+              s: "Initiate Payment (Student)",
+              auth: "student",
+              body: "tenant_id, gateway_id, course_id, amount",
+              res: "{ payment_url, raw_response }",
+              status: 200,
+              curl: `curl -X POST {{base}}/payments/initiate -H "Authorization: Bearer STUDENT_TOKEN" \\\\
+  -d '{"tenant_id":1,"gateway_id":"paymob_egypt","course_id":"5","amount":"50000"}'`,
+            },
+            {
+              m: "POST",
+              p: "/payments/webhook/{gateway_id}/{tenant_id}",
+              s: "Payment Webhook (Dynamic)",
+              auth: "None (signature verified)",
+              body: "{ ...gateway-specific webhook body }",
+              res: '{ status: "success", order_id, message }',
+              status: 200,
+              curl: `curl -X POST {{base}}/payments/webhook/paymob_egypt/1 -H "X-Paymob-Signature: abc123" \\\\
+  -d '{"obj":{"success":true,"order":{"merchant_order_id":"ORD-1-5-10"},"amount_cents":50000}}'`,
+            },
+          ],
+        },
+      ];
+
+      function renderAll() {
+        let nav = "",
+          content = "";
+        const base = "https://your-api.com/api/v1";
+        // Overview
+        nav += `<div class="px-3 mb-1"><p class="text-[10px] uppercase tracking-widest text-gray-500 font-semibold mb-2 px-2">Navigation</p></div>`;
+        content += `<section id="s-overview" class="mb-12">
+<div class="bg-gradient-to-br from-ofoq/20 to-purple-900/20 border border-border rounded-2xl p-8 mb-8 glow">
+<div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ofoq to-purple-500 flex items-center justify-center text-xl font-bold text-white">أ</div><div><h1 class="text-3xl font-extrabold text-white">Ofoq API</h1><p class="text-ofoqLight text-sm">Complete Platform Documentation</p></div></div>
+<p class="text-gray-300 leading-relaxed mb-6">Full REST API reference for the <strong class="text-white">Ofoq Education Platform</strong> — a multi-tenant SaaS for online academies. Built with <strong class="text-white">Go (Goravel)</strong>, <strong class="text-white">MySQL</strong>, <strong class="text-white">MongoDB</strong>, and <strong class="text-white">SSE</strong> for real-time video processing.</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+<div class="bg-card/50 rounded-lg p-3 border border-border"><p class="text-gray-400">Base URL</p><code class="text-ofoqLight">/api/v1</code></div>
+<div class="bg-card/50 rounded-lg p-3 border border-border"><p class="text-gray-400">Auth</p><code class="text-ofoqLight">Bearer Token (JWT)</code></div>
+<div class="bg-card/50 rounded-lg p-3 border border-border"><p class="text-gray-400">Content-Type</p><code class="text-ofoqLight">application/json / multipart/form-data</code></div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+<div class="bg-card border border-border rounded-xl p-4 text-center"><p class="text-2xl font-bold text-white">${sections.reduce((a, s) => a + s.endpoints.length, 0)}</p><p class="text-xs text-gray-400">Endpoints</p></div>
+<div class="bg-card border border-border rounded-xl p-4 text-center"><p class="text-2xl font-bold text-white">4</p><p class="text-xs text-gray-400">Auth Guards</p></div>
+<div class="bg-card border border-border rounded-xl p-4 text-center"><p class="text-2xl font-bold text-white">3</p><p class="text-xs text-gray-400">Databases</p></div>
+<div class="bg-card border border-border rounded-xl p-4 text-center"><p class="text-2xl font-bold text-white">SSE</p><p class="text-xs text-gray-400">Real-time</p></div>
+</div>
+</section>`;
+
+        sections.forEach((sec) => {
+          nav += `<a href="#s-${sec.id}" class="sidebar-link block px-4 py-2 text-sm text-gray-400 border-l-2 border-transparent">${sec.icon} ${sec.title.replace(sec.icon + " ", "")} <span class="text-gray-600 text-xs">(${sec.endpoints.length})</span></a>`;
+          if (!sec.endpoints.length) return;
+          content += `<section id="s-${sec.id}" class="mb-12"><h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">${sec.icon} ${sec.title.replace(sec.icon + " ", "")}</h2>`;
+          sec.endpoints.forEach((ep) => {
+            const mc =
+              ep.m === "GET"
+                ? "method-get"
+                : ep.m === "POST"
+                  ? "method-post"
+                  : ep.m === "PUT"
+                    ? "method-put"
+                    : "method-delete";
+            const curl = ep.curl.replace(/\{\{base\}\}/g, base);
+            content += `<div class="ep-card bg-card border border-border rounded-xl mb-3 cursor-pointer" onclick="this.classList.toggle('open')">
+<div class="flex items-center gap-3 px-4 py-3">
+<span class="arrow text-gray-500 text-xs">▶</span>
+<span class="${mc} text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">${ep.m}</span>
+<code class="text-sm text-gray-300 flex-1">${ep.p}</code>
+<span class="text-xs text-gray-500">${ep.s}</span>
+${ep.auth !== "None" ? `<span class="text-[10px] bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded">🔒 ${ep.auth}</span>` : `<span class="text-[10px] bg-green-500/10 text-green-400 px-2 py-0.5 rounded">🌐 Public</span>`}
+</div>
+<div class="body">
+<div class="px-4 pb-4 border-t border-border pt-3 space-y-3 text-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div><p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Request Body / Params</p><code class="text-gray-300 text-xs block bg-ofoqBg rounded p-2 border border-border">${ep.body}</code></div>
+<div><p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">Response <span class="text-green-400">${ep.status}</span></p><code class="text-gray-300 text-xs block bg-ofoqBg rounded p-2 border border-border whitespace-pre-wrap">${ep.res}</code></div>
+</div>
+<div class="pre-wrap relative"><p class="text-gray-500 text-xs mb-1 uppercase tracking-wider">cURL Example</p><button class="copy-btn absolute top-0 right-0 text-[10px] bg-ofoq/20 text-ofoqLight px-2 py-1 rounded hover:bg-ofoq/40" onclick="event.stopPropagation();navigator.clipboard.writeText(this.nextElementSibling.textContent)">Copy</button><pre class="text-xs bg-ofoqBg rounded p-3 border border-border text-green-300 leading-relaxed">${curl}</pre></div>
+</div></div></div>`;
+          });
+          content += `</section>`;
+        });
+        document.getElementById("nav").innerHTML = nav;
+        document.getElementById("content").innerHTML = content;
+      }
+    </script>
+  </body>
+</html>

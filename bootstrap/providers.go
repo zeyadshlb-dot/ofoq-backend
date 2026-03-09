@@ -22,7 +22,9 @@ import (
 	"github.com/goravel/framework/validation"
 	"github.com/goravel/framework/view"
 	"github.com/goravel/gin"
-	"github.com/goravel/postgres"
+	"github.com/goravel/mysql"
+
+	"goravel/app/providers"
 )
 
 func Providers() []foundation.ServiceProvider {
@@ -36,7 +38,8 @@ func Providers() []foundation.ServiceProvider {
 		&route.ServiceProvider{},
 		&gin.ServiceProvider{},
 		&database.ServiceProvider{},
-		&postgres.ServiceProvider{},
+		&mysql.ServiceProvider{},
+		&providers.AppServiceProvider{},
 		&auth.ServiceProvider{},
 		&crypt.ServiceProvider{},
 		&queue.ServiceProvider{},

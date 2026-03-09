@@ -1,0 +1,2407 @@
+basePath: /api/v1
+definitions:
+  github_com_goravel_framework_support_carbon.DateTime:
+    properties:
+      error: {}
+    type: object
+  gorm.DeletedAt:
+    properties:
+      time:
+        type: string
+      valid:
+        description: Valid is true if Time is not NULL
+        type: boolean
+    type: object
+  models.AiPointPackage:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      is_active:
+        description: مفعلة أم لا
+        type: boolean
+      name:
+        description: اسم الباقة
+        type: string
+      points_count:
+        description: عدد النقاط
+        type: integer
+      price_in_qirsh:
+        description: السعر بالقروش
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.AiWallet:
+    properties:
+      balance:
+        description: رصيد النقاط الحالي
+        type: number
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      tenant_id:
+        type: integer
+      total_consumed:
+        description: إجمالي ما تم استهلاكه
+        type: number
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.AuditLog:
+    properties:
+      action:
+        type: string
+      admin_id:
+        type: integer
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      ip_address:
+        type: string
+      new_value:
+        type: string
+      old_value:
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.Block:
+    properties:
+      order:
+        type: integer
+      props:
+        additionalProperties: {}
+        type: object
+      type:
+        type: string
+    type: object
+  models.ConfigField:
+    properties:
+      is_required:
+        description: مطلوب؟
+        type: boolean
+      key:
+        description: مثل api_key, integration_id
+        type: string
+      label:
+        description: الاسم المعروض
+        type: string
+      placeholder:
+        description: نص توضيحي
+        type: string
+      type:
+        description: string, number, select
+        type: string
+    type: object
+  models.EducationalStage:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      image_path:
+        type: string
+      name:
+        type: string
+      order_index:
+        type: integer
+      short_description:
+        type: string
+      status:
+        description: active, hidden
+        type: string
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.Instructor:
+    properties:
+      bio:
+        type: string
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      national_id:
+        type: string
+      phone:
+        type: string
+      status:
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      withdrawal_method:
+        type: string
+    type: object
+  models.Page:
+    properties:
+      blocks:
+        items:
+          $ref: '#/definitions/models.Block'
+        type: array
+      name:
+        type: string
+    type: object
+  models.PaymentGateway:
+    properties:
+      config_schema:
+        description: الحقول اللي المدرس لازم يملاها
+        items:
+          $ref: '#/definitions/models.ConfigField'
+        type: array
+      gateway_id:
+        description: 'معرف فريد: paymob_egypt, stripe, fawry'
+        type: string
+      id:
+        type: string
+      is_active:
+        description: مفعلة عالمياً؟
+        type: boolean
+      logo:
+        description: رابط اللوجو
+        type: string
+      name:
+        description: الاسم المعروض
+        type: string
+      request_template:
+        allOf:
+        - $ref: '#/definitions/models.RequestTemplate'
+        description: قالب الـ API Request
+      webhook_config:
+        allOf:
+        - $ref: '#/definitions/models.WebhookConfig'
+        description: إعدادات التحقق من الـ Webhook
+    type: object
+  models.PayoutRequest:
+    properties:
+      admin_notes:
+        type: string
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      instructor_id:
+        type: integer
+      payout_method:
+        type: string
+      processed_at:
+        type: string
+      requested_amount:
+        type: number
+      status:
+        description: pending, transferred, rejected
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.RequestTemplate:
+    properties:
+      auth_body:
+        additionalProperties: {}
+        description: بودي المصادقة
+        type: object
+      auth_headers:
+        additionalProperties: {}
+        description: هيدرز المصادقة
+        type: object
+      auth_method:
+        description: POST/GET
+        type: string
+      auth_token_path:
+        description: مسار التوكن في الاستجابة (مثل "token")
+        type: string
+      auth_url:
+        description: رابط المصادقة (لو موجود)
+        type: string
+      body_structure:
+        additionalProperties: {}
+        description: هيكل البودي مع {{VAR}} placeholders
+        type: object
+      payment_headers:
+        additionalProperties: {}
+        description: هيدرز الدفع
+        type: object
+      payment_method:
+        description: POST/GET
+        type: string
+      payment_url:
+        description: رابط إنشاء الدفع
+        type: string
+      response_url_path:
+        description: مسار رابط الدفع في الاستجابة
+        type: string
+    type: object
+  models.Student:
+    properties:
+      balance:
+        type: number
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      custom_data:
+        type: string
+      educational_stage_id:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      status:
+        type: string
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.StudentDevice:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      device_fingerprint:
+        type: string
+      device_name:
+        type: string
+      device_type:
+        description: mobile, desktop, tablet
+        type: string
+      id:
+        type: integer
+      last_login_at:
+        type: string
+      student_id:
+        type: integer
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.SuperAdmin:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      deleted_at:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      last_login_at:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.SystemConfig:
+    properties:
+      config_key:
+        type: string
+      config_value:
+        type: string
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      deleted_at:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      updated_by:
+        type: integer
+    type: object
+  models.SystemError:
+    properties:
+      createdAt:
+        type: integer
+      file:
+        type: string
+      id:
+        type: string
+      line:
+        type: integer
+      message:
+        type: string
+      metadata: {}
+      stackTrace:
+        type: string
+    type: object
+  models.SystemVersion:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      deleted_at:
+        $ref: '#/definitions/gorm.DeletedAt'
+      id:
+        type: integer
+      is_critical:
+        type: boolean
+      release_notes:
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      version_code:
+        type: string
+    type: object
+  models.Tenant:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      custom_domain:
+        type: string
+      id:
+        type: integer
+      instructor_id:
+        type: integer
+      max_devices:
+        type: integer
+      name:
+        type: string
+      platform_type:
+        description: solo, academy
+        type: string
+      slug:
+        type: string
+      status:
+        description: active, inactive
+        type: string
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.TenantFinancialAgreement:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      custom_gb_price:
+        type: number
+      free_storage_gb:
+        type: number
+      id:
+        type: integer
+      ofoq_commission_percentage:
+        type: number
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.TenantTeacher:
+    properties:
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      name:
+        type: string
+      permissions:
+        type: string
+      phone:
+        type: string
+      revenue_share_percentage:
+        type: number
+      status:
+        type: string
+      subject:
+        type: string
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  models.TenantUiLayout:
+    properties:
+      id:
+        type: string
+      pages:
+        items:
+          $ref: '#/definitions/models.Page'
+        type: array
+      tenant_slug:
+        type: string
+      theme:
+        additionalProperties: {}
+        type: object
+    type: object
+  models.VoucherBatch:
+    properties:
+      batch_name:
+        type: string
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      quantity:
+        type: integer
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      value_per_voucher:
+        type: number
+    type: object
+  models.WebhookConfig:
+    properties:
+      amount_field:
+        description: المسار في البودي اللي فيه المبلغ
+        type: string
+      concat_order:
+        description: ترتيب القيم للتجميع (Paymob style)
+        items:
+          type: string
+        type: array
+      hash_algorithm:
+        description: sha256, sha512, hmac_sha256
+        type: string
+      order_id_field:
+        description: المسار في البودي اللي فيه رقم الطلب
+        type: string
+      secret_field:
+        description: اسم الحقل في credentials اللي فيه السيكرت (مثل hmac_secret)
+        type: string
+      signature_header:
+        description: اسم الهيدر (مثل X-Paymob-Signature)
+        type: string
+      success_field:
+        description: المسار في البودي اللي بيأكد النجاح
+        type: string
+      success_value:
+        description: القيمة اللي بتأكد النجاح
+        type: string
+      verify_method:
+        description: concatenate_values, raw_body
+        type: string
+    type: object
+  models.WhatsappInstance:
+    properties:
+      connected_phone:
+        type: string
+      created_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+      id:
+        type: integer
+      instance_name:
+        type: string
+      instance_token:
+        type: string
+      profile_picture:
+        type: string
+      status:
+        description: unpaired, connecting, connected, disconnected
+        type: string
+      tenant_id:
+        type: integer
+      updated_at:
+        $ref: '#/definitions/github_com_goravel_framework_support_carbon.DateTime'
+    type: object
+  tenant.StoreRequest:
+    properties:
+      name:
+        type: string
+      platform_type:
+        type: string
+      slug:
+        type: string
+    type: object
+  utils.ApiResponse:
+    description: Standard API Response wrapper
+    properties:
+      data:
+        description: The actual payload/data
+      errors:
+        description: Validation errors or detailed error info
+      message:
+        description: A human-readable message
+        type: string
+      success:
+        description: Indicates if the request was successful
+        type: boolean
+    type: object
+host: localhost:3000
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is the backend server for the Ofoq project.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Ofoq Backend API
+  version: "1.0"
+paths:
+  /ai/admin/add-points:
+    post:
+      consumes:
+      - application/json
+      description: Super admin manually adds AI points to a tenant's wallet
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Number of points to add
+        in: formData
+        name: points
+        required: true
+        type: number
+      - description: Reason for adding points
+        in: formData
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Points Manually (Admin)
+      tags:
+      - AI Wallet (Admin)
+  /ai/admin/deduct-points:
+    post:
+      consumes:
+      - application/json
+      description: Super admin manually deducts AI points from a tenant's wallet
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Number of points to deduct
+        in: formData
+        name: points
+        required: true
+        type: number
+      - description: Reason for deducting points
+        in: formData
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Deduct Points Manually (Admin)
+      tags:
+      - AI Wallet (Admin)
+  /ai/admin/wallets:
+    get:
+      description: Get all tenant AI wallets with balances
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.AiWallet'
+                  type: array
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List All AI Wallets (Admin)
+      tags:
+      - AI Wallet (Admin)
+  /ai/balance:
+    get:
+      description: Get current AI points balance and paginated transaction history
+        for a tenant
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Items per page (default 20)
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get AI Wallet Balance & Ledger
+      tags:
+      - AI Wallet (Tenant)
+  /ai/packages:
+    get:
+      description: Get all AI point packages (admin view includes inactive)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.AiPointPackage'
+                  type: array
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List AI Point Packages
+      tags:
+      - AI Wallet (Admin)
+    post:
+      consumes:
+      - application/json
+      description: Add a new AI point package for purchase
+      parameters:
+      - description: Package Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: Number of Points
+        in: formData
+        name: points_count
+        required: true
+        type: integer
+      - description: Price in Qirsh
+        in: formData
+        name: price_in_qirsh
+        required: true
+        type: integer
+      - description: Active status (default true)
+        in: formData
+        name: is_active
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AiPointPackage'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create AI Point Package
+      tags:
+      - AI Wallet (Admin)
+  /ai/packages/{id}:
+    delete:
+      description: 'Delete an AI point package (soft: sets is_active=false)'
+      parameters:
+      - description: Package ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete AI Point Package (Admin)
+      tags:
+      - AI Wallet (Admin)
+    put:
+      consumes:
+      - application/json
+      description: Update an existing AI point package
+      parameters:
+      - description: Package ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Package Name
+        in: formData
+        name: name
+        type: string
+      - description: Number of Points
+        in: formData
+        name: points_count
+        type: integer
+      - description: Price in Qirsh
+        in: formData
+        name: price_in_qirsh
+        type: integer
+      - description: Active status
+        in: formData
+        name: is_active
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AiPointPackage'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update AI Point Package
+      tags:
+      - AI Wallet (Admin)
+  /ai/packages/available:
+    get:
+      description: Get active AI point packages available for purchase
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.AiPointPackage'
+                  type: array
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List Available AI Packages
+      tags:
+      - AI Wallet (Tenant)
+  /ai/purchase:
+    post:
+      consumes:
+      - application/json
+      description: Simulates a successful package purchase and adds points to the
+        tenant wallet
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Package ID
+        in: formData
+        name: package_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Purchase AI Point Package (Mock)
+      tags:
+      - AI Wallet (Tenant)
+  /audit-logs:
+    get:
+      description: Get chronological logs of all critical system changes
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.AuditLog'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: List audit logs
+      tags:
+      - System Monitoring
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate admin with phone and password
+      parameters:
+      - description: Phone number
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login admin
+      tags:
+      - Authentication
+  /auth/me:
+    get:
+      description: Get personal profile of the logged-in admin
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SuperAdmin'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get profile
+      tags:
+      - Authentication
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new super admin user
+      parameters:
+      - description: Phone number
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: Full Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SuperAdmin'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register admin
+      tags:
+      - Authentication
+  /configs:
+    get:
+      description: Get all system configurations stored in MySQL
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.SystemConfig'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: List configs
+      tags:
+      - System Configuration
+    post:
+      consumes:
+      - application/json
+      description: Save a new configuration key-value pair
+      parameters:
+      - description: Unique config key
+        in: formData
+        name: config_key
+        required: true
+        type: string
+      - description: Value of the config
+        in: formData
+        name: config_value
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SystemConfig'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create config
+      tags:
+      - System Configuration
+    put:
+      consumes:
+      - application/json
+      description: Update the value of a configuration by ID
+      parameters:
+      - description: Config ID
+        in: formData
+        name: id
+        required: true
+        type: integer
+      - description: New value
+        in: formData
+        name: config_value
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SystemConfig'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update config
+      tags:
+      - System Configuration
+  /errors:
+    get:
+      description: Retrieve logged exceptions and stack traces handled by the backend
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.SystemError'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List errors
+      tags:
+      - System Monitoring
+  /instructor/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate instructor with phone and password
+      parameters:
+      - description: Phone number
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login instructor
+      tags:
+      - Instructor Auth
+  /instructor/me:
+    get:
+      description: Get profile of authenticated instructor
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Instructor'
+      security:
+      - ApiKeyAuth: []
+      summary: Get instructor profile
+      tags:
+      - Instructor Auth
+  /instructor/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new instructor account
+      parameters:
+      - description: Phone number
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: Full Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: National ID
+        in: formData
+        name: national_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Instructor'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register instructor
+      tags:
+      - Instructor Auth
+  /instructor/ws:
+    get:
+      description: Upgrade connection to WebSocket for receiving real-time notifications
+        about the instructor's tenant (e.g., student subscriptions, AI wallet balance
+        alerts). The authentication is done via `token` query parameter.
+      parameters:
+      - description: Instructor JWT Token for authentication
+        in: query
+        name: token
+        required: true
+        type: string
+      responses:
+        "101":
+          description: Switching Protocols
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Connect to real-time dashboard WebSocket
+      tags:
+      - Dashboard
+  /payments/gateways:
+    get:
+      description: Get all payment gateways with their config schemas and templates
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: List Payment Gateways (Admin)
+      tags:
+      - Payment Gateways (Admin)
+    post:
+      consumes:
+      - application/json
+      description: Add or update a payment gateway template with config schema and
+        request template
+      parameters:
+      - description: Full gateway object as JSON
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.PaymentGateway'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Create/Update Payment Gateway (Admin)
+      tags:
+      - Payment Gateways (Admin)
+  /payments/gateways/{gateway_id}:
+    delete:
+      description: Delete a payment gateway by its gateway_id
+      parameters:
+      - description: Gateway ID (e.g. paymob_egypt)
+        in: path
+        name: gateway_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Payment Gateway (Admin)
+      tags:
+      - Payment Gateways (Admin)
+  /payments/gateways/available:
+    get:
+      description: Get all active payment gateways with their config_schema (fields
+        instructor needs to fill)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: List Available Gateways for Instructor
+      tags:
+      - Payment Gateways (Tenant)
+  /payments/initiate:
+    post:
+      consumes:
+      - application/json
+      description: Start a payment flow — returns payment URL for the student
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Gateway ID
+        in: formData
+        name: gateway_id
+        required: true
+        type: string
+      - description: Course ID
+        in: formData
+        name: course_id
+        required: true
+        type: integer
+      - description: Amount in smallest unit (qirsh)
+        in: formData
+        name: amount
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Initiate Payment
+      tags:
+      - Payment Flow
+  /payments/tenant-gateways:
+    get:
+      description: Get all configured gateways for a tenant (credentials are hidden)
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: List Tenant Configured Gateways
+      tags:
+      - Payment Gateways (Tenant)
+    post:
+      consumes:
+      - application/json
+      description: Instructor submits their credentials for a payment gateway (encrypted
+        and stored)
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Gateway ID (e.g. paymob_egypt)
+        in: formData
+        name: gateway_id
+        required: true
+        type: string
+      - description: JSON object of credentials (e.g. {\
+        in: formData
+        name: credentials
+        required: true
+        type: string
+      - description: Active status (default true)
+        in: formData
+        name: is_active
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Configure Gateway for Tenant
+      tags:
+      - Payment Gateways (Tenant)
+  /payments/webhook/{gateway_id}/{tenant_id}:
+    post:
+      consumes:
+      - application/json
+      description: Unified dynamic webhook endpoint — verifies signature and activates
+        course
+      parameters:
+      - description: Gateway ID
+        in: path
+        name: gateway_id
+        required: true
+        type: string
+      - description: Tenant ID
+        in: path
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ApiResponse'
+      summary: Handle Payment Webhook
+      tags:
+      - Payment Flow
+  /payouts:
+    get:
+      parameters:
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.PayoutRequest'
+            type: array
+      summary: List payout requests
+      tags:
+      - Payouts
+  /payouts/{id}/approve:
+    post:
+      description: Super Admin confirms fund transfer
+      parameters:
+      - description: Payout Request ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PayoutRequest'
+      security:
+      - ApiKeyAuth: []
+      summary: Approve payout
+      tags:
+      - Payouts
+  /payouts/{id}/reject:
+    post:
+      description: Super Admin rejects payout and returns funds to balance
+      parameters:
+      - description: Payout Request ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rejection reason
+        in: formData
+        name: notes
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PayoutRequest'
+      security:
+      - ApiKeyAuth: []
+      summary: Reject payout
+      tags:
+      - Payouts
+  /payouts/request:
+    post:
+      consumes:
+      - application/json
+      description: Instructor requests to move balance to frozen for withdrawal
+      parameters:
+      - description: Amount to withdraw
+        format: float64
+        in: formData
+        name: amount
+        required: true
+        type: number
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PayoutRequest'
+      security:
+      - ApiKeyAuth: []
+      summary: Request payout
+      tags:
+      - Payouts
+  /stages:
+    get:
+      description: Get all educational stages for a specific platform, ordered by
+        order_index
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      summary: List educational stages
+      tags:
+      - Educational Stages
+    post:
+      consumes:
+      - multipart/form-data
+      description: Create a new stage, process uploaded image (Resize 600px, Convert
+        to WebP 80% quality)
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Stage Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: Description
+        in: formData
+        name: short_description
+        type: string
+      - description: Image File (jpg, png, webp)
+        in: formData
+        name: image
+        required: true
+        type: file
+      - description: Display Order
+        in: formData
+        name: order_index
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.EducationalStage'
+      security:
+      - ApiKeyAuth: []
+      summary: Create educational stage
+      tags:
+      - Educational Stages
+  /stages/{id}:
+    delete:
+      description: Remove a stage (Soft delete)
+      parameters:
+      - description: Stage ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete educational stage
+      tags:
+      - Educational Stages
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update stage details and optionally re-process a new image
+      parameters:
+      - description: Stage ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Stage Name
+        in: formData
+        name: name
+        type: string
+      - description: Description
+        in: formData
+        name: short_description
+        type: string
+      - description: New Image File
+        in: formData
+        name: image
+        type: file
+      - description: Display Order
+        in: formData
+        name: order_index
+        type: integer
+      - description: active or hidden
+        in: formData
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EducationalStage'
+      security:
+      - ApiKeyAuth: []
+      summary: Update educational stage
+      tags:
+      - Educational Stages
+  /student/login:
+    post:
+      consumes:
+      - application/json
+      description: Login with phone, password and device fingerprint (isolated by
+        tenant_id)
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Phone
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: Device Unique Fingerprint
+        in: formData
+        name: device_fingerprint
+        required: true
+        type: string
+      - description: Device Name (e.g. iPhone 13)
+        in: formData
+        name: device_name
+        required: true
+        type: string
+      - description: Device Type (mobile, desktop, tablet)
+        in: formData
+        name: device_type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login student
+      tags:
+      - Student Auth
+  /student/me:
+    get:
+      description: Get authenticated student profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Student'
+      security:
+      - ApiKeyAuth: []
+      summary: Student profile
+      tags:
+      - Student Auth
+  /student/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a student with dynamic fields defined by the tenant's
+        instructor
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Educational Stage ID
+        in: formData
+        name: stage_id
+        required: true
+        type: integer
+      - description: Full Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: Phone Number
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: 'JSON string of custom fields (e.g. {''parent_phone'': ''...''})'
+        in: formData
+        name: custom_data
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Student'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register student
+      tags:
+      - Student Auth
+  /students:
+    get:
+      description: Get students for a specific platform and optionally filter by stage
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Optional Stage ID
+        in: query
+        name: stage_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Student'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: List students
+      tags:
+      - Student Management
+  /students/{id}:
+    delete:
+      description: Remove a student (Soft delete)
+      parameters:
+      - description: Student ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete student
+      tags:
+      - Student Management
+    put:
+      consumes:
+      - application/json
+      description: Instructor updates student status (active/suspended) or basic info
+      parameters:
+      - description: Student ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Name
+        in: formData
+        name: name
+        type: string
+      - description: active or suspended
+        in: formData
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Student'
+      security:
+      - ApiKeyAuth: []
+      summary: Update student
+      tags:
+      - Student Management
+  /students/devices:
+    get:
+      description: Instructor views all devices registered for a specific student
+      parameters:
+      - description: Student ID
+        in: query
+        name: student_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.StudentDevice'
+            type: array
+      security:
+      - ApiKeyAuth: []
+      summary: List student devices
+      tags:
+      - Student Management
+  /students/devices/{id}:
+    delete:
+      description: Instructor removes a device fingerprint to allow the student to
+        login from a new device
+      parameters:
+      - description: Device Record ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete student device
+      tags:
+      - Student Management
+  /teacher/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate a teacher working in a specific academy/tenant
+      parameters:
+      - description: Phone
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login teacher
+      tags:
+      - Teacher Management
+  /teachers:
+    get:
+      description: Get all teachers working in a specific platform
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.TenantTeacher'
+            type: array
+      summary: List teachers
+      tags:
+      - Teacher Management
+    post:
+      consumes:
+      - application/json
+      description: Instructor adds a new teacher to one of their platforms
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Teacher Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: Phone
+        in: formData
+        name: phone
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: Revenue Share %
+        in: formData
+        name: share
+        required: true
+        type: number
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.TenantTeacher'
+      security:
+      - ApiKeyAuth: []
+      summary: Add teacher
+      tags:
+      - Teacher Management
+  /tenants:
+    get:
+      description: Get all platforms owned by the authenticated instructor
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.Tenant'
+                  type: array
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List tenants
+      tags:
+      - Tenant Management
+    post:
+      consumes:
+      - application/json
+      description: Create a new sub-platform and initialize its UI layout and auth
+        schema in MongoDB
+      parameters:
+      - description: Tenant Creation Payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/tenant.StoreRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Tenant'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create tenant
+      tags:
+      - Tenant Management
+  /tenants/financial-agreement:
+    get:
+      description: Fetch billing rules, storage limits and commission percentage for
+        a platform
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.TenantFinancialAgreement'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get Financial Agreement
+      tags:
+      - Tenant Management
+    put:
+      consumes:
+      - application/json
+      description: Update billing rules, storage limits and commission percentage
+        for a platform
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Free storage in GB
+        in: formData
+        name: free_storage_gb
+        type: number
+      - description: Commission %
+        in: formData
+        name: ofoq_commission_percentage
+        type: number
+      - description: Custom price per extra GB
+        in: formData
+        name: custom_gb_price
+        type: number
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.TenantFinancialAgreement'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update Financial Agreement
+      tags:
+      - Tenant Management
+  /tenants/layout:
+    get:
+      description: Fetch dynamic layout data for a platform
+      parameters:
+      - description: Tenant Slug
+        in: query
+        name: slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.TenantUiLayout'
+              type: object
+      summary: Get UI Layout
+      tags:
+      - Tenant Management
+    post:
+      consumes:
+      - application/json
+      description: Create a new dynamic layout for a platform
+      parameters:
+      - description: Tenant Slug
+        in: formData
+        name: slug
+        required: true
+        type: string
+      - description: Theme JSON object
+        in: formData
+        name: theme
+        type: string
+      - description: Pages JSON array
+        in: formData
+        name: pages
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.TenantUiLayout'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create UI Layout
+      tags:
+      - Tenant Management
+    put:
+      consumes:
+      - application/json
+      description: Update the dynamic layout data for a platform
+      parameters:
+      - description: Tenant Slug
+        in: formData
+        name: slug
+        required: true
+        type: string
+      - description: Theme JSON object
+        in: formData
+        name: theme
+        type: string
+      - description: Pages JSON array
+        in: formData
+        name: pages
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ApiResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.TenantUiLayout'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update UI Layout
+      tags:
+      - Tenant Management
+  /versions:
+    get:
+      description: Get release history of the application
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.SystemVersion'
+            type: array
+      summary: List versions
+      tags:
+      - System Management
+    post:
+      consumes:
+      - application/json
+      description: Register a new release with notes
+      parameters:
+      - description: Version string (v1.x)
+        in: formData
+        name: version_code
+        required: true
+        type: string
+      - description: JSON string of notes
+        in: formData
+        name: release_notes
+        required: true
+        type: string
+      - description: Is mandatory update
+        in: formData
+        name: is_critical
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SystemVersion'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create version
+      tags:
+      - System Management
+  /videos:
+    get:
+      description: Get all videos for a tenant
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      summary: List videos
+      tags:
+      - Videos
+  /videos/{video_id}:
+    delete:
+      parameters:
+      - description: Video UUID
+        in: path
+        name: video_id
+        required: true
+        type: string
+      responses: {}
+      summary: Delete video
+      tags:
+      - Videos
+  /videos/{video_id}/status:
+    get:
+      description: Get the processing status of a video. Poll this every 2-3 seconds.
+      parameters:
+      - description: Video UUID
+        in: path
+        name: video_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get video status
+      tags:
+      - Videos
+  /videos/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload an MP4 video for HLS processing. Returns video_id immediately.
+        Use /videos/{video_id}/stream (SSE) or /videos/{video_id}/status (polling)
+        for progress.
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Video File (MP4)
+        in: formData
+        name: video
+        required: true
+        type: file
+      - description: Link to course lesson
+        in: formData
+        name: lesson_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Upload a video
+      tags:
+      - Videos
+  /vouchers/batch:
+    post:
+      consumes:
+      - application/json
+      description: Generate a batch of unique voucher codes
+      parameters:
+      - description: Tenant ID
+        in: formData
+        name: tenant_id
+        required: true
+        type: integer
+      - description: Batch Name (e.g. Library Name)
+        in: formData
+        name: batch_name
+        required: true
+        type: string
+      - description: Number of vouchers
+        in: formData
+        name: quantity
+        required: true
+        type: integer
+      - description: Value per voucher
+        format: float64
+        in: formData
+        name: value
+        required: true
+        type: number
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.VoucherBatch'
+      security:
+      - ApiKeyAuth: []
+      summary: Create voucher batch
+      tags:
+      - Vouchers
+  /vouchers/batches:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.VoucherBatch'
+            type: array
+      summary: List batches
+      tags:
+      - Vouchers
+  /vouchers/charge:
+    post:
+      consumes:
+      - application/json
+      description: Student charges their wallet balance using a voucher code (Race
+        condition protected)
+      parameters:
+      - description: Voucher Code
+        in: formData
+        name: code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Charge voucher
+      tags:
+      - Vouchers
+  /webhooks/whatsapp:
+    post:
+      consumes:
+      - application/json
+      description: Endpoint to receive status updates (connection, profile, etc) from
+        Evolution API
+      responses: {}
+      summary: WhatsApp Webhook
+      tags:
+      - WhatsApp Settings
+  /whatsapp/connect:
+    get:
+      description: Creates a new Evolution API instance and returns QR code for scanning
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Connect WhatsApp
+      tags:
+      - WhatsApp Settings
+  /whatsapp/disconnect:
+    delete:
+      description: Removes the instance from Evolution API and deletes record from
+        DB
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Disconnect WhatsApp
+      tags:
+      - WhatsApp Settings
+  /whatsapp/status:
+    get:
+      description: Check if the instance is connected or disconnected
+      parameters:
+      - description: Tenant ID
+        in: query
+        name: tenant_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.WhatsappInstance'
+      security:
+      - ApiKeyAuth: []
+      summary: WhatsApp status
+      tags:
+      - WhatsApp Settings
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

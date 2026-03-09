@@ -1,11 +1,12 @@
 package config
 
 import (
+	"goravel/app/facades"
+
 	"github.com/gin-gonic/gin/render"
 	"github.com/goravel/framework/contracts/route"
 	"github.com/goravel/gin"
 	ginfacades "github.com/goravel/gin/facades"
-	"goravel/app/facades"
 )
 
 func init() {
@@ -15,8 +16,8 @@ func init() {
 		// HTTP Drivers
 		"drivers": map[string]any{
 			"gin": map[string]any{
-				// Optional, default is 4096 KB
-				"body_limit":   4096,
+				// Optional, default is 4096 KB — set to 500MB for video uploads
+				"body_limit":   500 * 1024,
 				"header_limit": 4096,
 				"route": func() (route.Route, error) {
 					return ginfacades.Route("gin"), nil
@@ -33,8 +34,8 @@ func init() {
 		"host": config.Env("APP_HOST", "127.0.0.1"),
 		// HTTP Port
 		"port": config.Env("APP_PORT", "3000"),
-		// HTTP Timeout, default is 3 seconds
-		"request_timeout": 3,
+		// HTTP Timeout — set to 600s (10 min) for video uploads
+		"request_timeout": 600,
 		// HTTPS Configuration
 		"tls": map[string]any{
 			// HTTPS Host

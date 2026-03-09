@@ -1,0 +1,287 @@
+{{ define "swagger.tmpl" }}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفق - توثيق واجهة برمجة التطبيقات (API Docs)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#4f46e5',
+                        dark: '#0f172a',
+                        card: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #0f172a; color: #f8fafc; overflow: hidden; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+        .gradient-text { background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        pre, code { font-family: 'Outfit', monospace; direction: ltr; text-align: left; }
+        .scrollbar-hide::-webkit-scrollbar { width: 6px; }
+        .scrollbar-hide::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.1); border-radius: 4px; }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        .nav-link.active { background: rgba(99, 102, 241, 0.2); color: #818cf8; border-right: 3px solid #6366f1; }
+    </style>
+</head>
+<body class="flex h-screen selection:bg-primary selection:text-white">
+
+    <!-- Sidebar -->
+    <aside class="w-80 glass-panel border-l border-gray-800 h-full flex flex-col z-20 shrink-0">
+        <div class="p-8 border-b border-gray-800 flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl font-black gradient-text tracking-tighter">OFOQ <span class="text-white text-lg">API</span></h1>
+                <p class="text-sm w-full text-gray-400 mt-2">المرجع الشامل لمسارات الباك إند</p>
+            </div>
+            <i class="fa-solid fa-rocket text-primary text-2xl animate-pulse"></i>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2 pb-20 scrollbar-hide" id="sidebar-nav">
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest px-3 mb-2 mt-4">الأساسيات</p>
+            <a href="#intro" class="nav-link active block px-4 py-3 rounded-xl font-semibold hover:bg-white/5 transition flex items-center gap-3">
+                <i class="fa-solid fa-code text-gray-400"></i> الاستجابة الموحدة
+            </a>
+            
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest px-3 mb-2 mt-8">نظام المصادقة (Auth)</p>
+            <a href="#auth-instructor" class="nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-gray-300 transition flex items-center gap-3">
+                <i class="fa-solid fa-chalkboard-user text-gray-400"></i> مصادقة المدرسين
+            </a>
+            <a href="#auth-student" class="nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-gray-300 transition flex items-center gap-3">
+                <i class="fa-solid fa-graduation-cap text-gray-400"></i> مصادقة الطلاب
+            </a>
+
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest px-3 mb-2 mt-8">إدارة المنصات المتعددة</p>
+            <a href="#tenants" class="nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-gray-300 transition flex items-center gap-3">
+                <i class="fa-solid fa-sitemap text-gray-400"></i> بناء منصة (Tenant)
+            </a>
+
+            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest px-3 mb-2 mt-8">المعاملات المالية و الكروت</p>
+            <a href="#vouchers" class="nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-gray-300 transition flex items-center gap-3">
+                <i class="fa-solid fa-ticket text-gray-400"></i> توليد الكروت والشحن
+            </a>
+            <a href="#payouts" class="nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-gray-300 transition flex items-center gap-3">
+                <i class="fa-solid fa-money-bill-transfer text-gray-400"></i> طلبات السحب (Payouts)
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-12 relative scroll-smooth focus:outline-none scrollbar-hide" id="main-content">
+        <!-- Floating Decorators -->
+        <div class="fixed top-0 right-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
+        <div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto pb-32">
+            
+            <!-- Intro Section -->
+            <section id="intro" class="mb-24 pt-8 shrink-0">
+                <h2 class="text-4xl font-bold mb-6 flex items-center gap-4"><i class="fa-solid fa-code text-primary"></i> الاستجابة الموحدة (Standard Response)</h2>
+                <div class="bg-blue-500/10 border border-blue-500/30 text-blue-200 p-4 rounded-xl mb-8 flex gap-4 items-start leading-relaxed xl:text-lg">
+                    <i class="fa-solid fa-circle-info mt-1.5 text-blue-400"></i>
+                    <p>
+                        النظام بالكامل تمت هيكلته ليرد على جميع الطلبات بنفس البنية (Structure)، مما يسهل كثيراً على مبرمج الواجهات (Frontend & Mobile) معرفة المكان الثابت لقيمة Success والرسائل التوضيحية وغيرها، دون الحاجة لمتغيرات عشوائية.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-panel p-8 rounded-2xl relative border-t-4 border-t-emerald-500 hover:scale-[1.02] transition duration-300">
+                        <div class="absolute -top-4 right-8 bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)] text-dark text-sm font-bold px-4 py-1.5 rounded-full">استجابة لطلب ناجح (200 OK)</div>
+                        <h3 class="text-gray-400 mb-4 font-semibold mt-4">مثال شكل البيانات الراجعة عند إضافة أو جلب داتا:</h3>
+                        <pre class="text-sm text-emerald-300 bg-[#0f172a] p-5 rounded-xl border border-white/5 overflow-x-auto"><code>{
+  "success": true,
+  "message": "تم إضافة المنصة بنجاح",
+  "data": {
+    "id": 1,
+    "name": "أكاديمية نيوتن",
+    "slug": "newton"
+  }
+}</code></pre>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-2xl relative border-t-4 border-t-rose-500 hover:scale-[1.02] transition duration-300">
+                        <div class="absolute -top-4 right-8 bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.5)] text-white text-sm font-bold px-4 py-1.5 rounded-full">عند وجود أخطاء Validation (422)</div>
+                        <h3 class="text-gray-400 mb-4 font-semibold mt-4">مثال عندما يفشل تحقق النموذج من المدخلات:</h3>
+                        <pre class="text-sm text-rose-300 bg-[#0f172a] p-5 rounded-xl border border-white/5 overflow-x-auto"><code>{
+  "success": false,
+  "message": "خطأ في التحقق من البيانات",
+  "errors": {
+    "slug": ["هذا المعرف مستخدم مسبقاً، يرجى تغييره"],
+    "name": ["اسم المنصة مطلوب ولا يجب تركه فارغاً"]
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Instructor Auth -->
+            <section id="auth-instructor" class="mb-24 pt-8">
+                <h2 class="text-4xl font-bold mb-6 text-primary flex items-center gap-4"><i class="fa-solid fa-chalkboard-user"></i> مسارات المدرسين (Instructors)</h2>
+                
+                <div class="glass-panel rounded-2xl overflow-hidden mb-6 border border-white/10 hover:border-primary/50 transition">
+                    <div class="bg-white/5 p-6 border-b border-white/10 flex items-center gap-4">
+                        <span class="bg-blue-600 text-white font-black px-4 py-1 rounded shadow-lg">POST</span>
+                        <span class="font-outfit text-2xl tracking-wider text-gray-200">/api/v1/instructor/login</span>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-300 mb-6 text-lg">تسجيل دخول المدرس للحصول على توكن المصادقة (Bearer Token) الذي سيتم استخدامه في جميع المسارات اللاحقة.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-paper-plane text-blue-400"></i> الـ Body المرسل للباك إند:</h4>
+                                <pre class="text-sm text-blue-200 bg-[#0f172a] p-5 rounded-xl border border-blue-500/20"><code>{
+  "email": "teacher@ofoq.com",
+  "password": "password123"
+}</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-reply text-emerald-400"></i> شكل الرد المتوقع (Response):</h4>
+                                <pre class="text-sm text-emerald-200 bg-[#0f172a] p-5 rounded-xl border border-emerald-500/20"><code>{
+  "success": true,
+  "message": "تم تسجيل الدخول بنجاح",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR...",
+    "user": {
+      "id": 1,
+      "name": "أ/ محمد طارق"
+    }
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tenants Management -->
+            <section id="tenants" class="mb-24 pt-8">
+                <h2 class="text-4xl font-bold mb-6 text-purple-400 flex items-center gap-4"><i class="fa-solid fa-sitemap"></i> إنشاء وإدارة المنصات (Tenants)</h2>
+                
+                <!-- Create Tenant -->
+                <div class="glass-panel rounded-2xl overflow-hidden mb-8 border border-white/10 hover:border-purple-500/50 transition">
+                    <div class="bg-white/5 p-6 border-b border-white/10 flex items-center flex-wrap gap-4">
+                        <span class="bg-emerald-600 shadow-emerald-600/40 shadow-lg text-white font-black px-4 py-1 rounded">POST</span>
+                        <span class="font-outfit text-2xl tracking-wider text-gray-200">/api/v1/tenants</span>
+                        <span class="bg-amber-500/20 text-amber-500 text-sm px-3 py-1 rounded-full border border-amber-500/30 flex items-center gap-2 font-bold"><i class="fa-solid fa-lock"></i> يحتاج Bearer Token</span>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                            يُستخدم هذا المسار من قبل المدرس لإنشاء "منصته الفرعية الخاصة" داخل منظومة أفق. عند إنشاء المنصة، يقوم النظام آلياً ببناء الاتفاق المالي وتوليد واجهات (UI Builder) داخل MongoDB.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-paper-plane text-emerald-400"></i> الـ Payload المطلوب:</h4>
+                                <pre class="text-sm text-emerald-200 bg-[#0f172a] p-5 rounded-xl border border-emerald-500/20"><code>{
+  "name": "أكاديمية العلوم والفيزياء",
+  "slug": "physics-academy",
+  "platform_type": "academy"  // solo OR academy
+}</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-reply text-emerald-400"></i> الرد المتوقع:</h4>
+                                <pre class="text-sm text-emerald-200 bg-[#0f172a] p-5 rounded-xl border border-emerald-500/20"><code>{
+  "success": true,
+  "message": "تم إنشاء المنصة بنجاح",
+  "data": {
+    "id": 1,
+    "name": "أكاديمية العلوم والفيزياء",
+    "slug": "physics-academy",
+    "status": "active",
+    "instructor_id": 5
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Vouchers -->
+            <section id="vouchers" class="mb-24 pt-8">
+                <h2 class="text-4xl font-bold mb-6 text-yellow-400 flex items-center gap-4"><i class="fa-solid fa-ticket"></i> نظام الكروت والمحافظ</h2>
+                <div class="bg-yellow-500/10 border border-yellow-500/30 text-yellow-200 p-4 rounded-xl mb-8 flex gap-4 items-start leading-relaxed text-lg">
+                    <i class="fa-solid fa-lightbulb mt-1.5 text-yellow-400"></i>
+                    <p>
+                        يقوم المدرس أو الآدمن بطلب استخراج كروت شحن (فئات معينة)، ويقوم النظام بتوليدها وتشفيرها لمنع تكرار الكود.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl overflow-hidden mb-6 border border-white/10 hover:border-yellow-500/50 transition">
+                    <div class="bg-white/5 p-6 border-b border-white/10 flex items-center gap-4">
+                        <span class="bg-emerald-600 text-white shadow-lg font-black px-4 py-1 rounded">POST</span>
+                        <span class="font-outfit text-2xl tracking-wider text-gray-200">/api/v1/vouchers/batch</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-paper-plane text-yellow-400"></i> الـ Body لتوليد كروت جديدة:</h4>
+                                <pre class="text-sm text-yellow-200 bg-[#0f172a] p-5 rounded-xl border border-yellow-500/20"><code>{
+  "tenant_id": 1,
+  "count": 500,        // عدد الكروت المطلوب توليدها
+  "value": 150,        // فئة الكارت الواحد
+  "promoter_id": 5     // (اختياري) لربط الباتش بمندوب
+}</code></pre>
+                            </div>
+                            <div>
+                                <h4 class="text-white mb-3 font-semibold flex items-center gap-2"><i class="fa-solid fa-reply text-emerald-400"></i> الرد المتوقع بعد عملية التوليد:</h4>
+                                <pre class="text-sm text-emerald-200 bg-[#0f172a] p-5 rounded-xl border border-emerald-500/20"><code>{
+  "success": true,
+  "message": "تم توليد الفئة بنجاح",
+  "data": {
+    "batch_id": 4,
+    "total_value": 75000,
+    "status": "pending_printing"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Simple active nav highlighting based on scroll position
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const mainContent = document.getElementById("main-content");
+
+        mainContent.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (mainContent.scrollTop >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+{{ end }}

@@ -10,8 +10,11 @@ import (
 
 func Boot() contractsfoundation.Application {
 	return foundation.Setup().
+		WithCommands(Commands).
+		WithSeeders(Seeders).
 		WithMigrations(Migrations).
 		WithRouting(func() {
+			routes.Api()
 			routes.Web()
 			routes.Grpc()
 		}).

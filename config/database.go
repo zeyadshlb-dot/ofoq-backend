@@ -1,29 +1,31 @@
 package config
 
 import (
-	"github.com/goravel/framework/contracts/database/driver"
-	postgresfacades "github.com/goravel/postgres/facades"
 	"goravel/app/facades"
+
+	"github.com/goravel/framework/contracts/database/driver"
+	mysqlfacades "github.com/goravel/mysql/facades"
 )
 
 func init() {
 	config := facades.Config()
 	config.Add("database", map[string]any{
-		"default": "postgres",
+		"default": config.Env("DB_CONNECTION", "mysql"),
+		// Database connections
 		// Database connections
 		"connections": map[string]any{
-			"postgres": map[string]any{
-				"host":     config.Env("DB_HOST"),
-				"port":     config.Env("DB_PORT"),
-				"database": config.Env("DB_DATABASE"),
-				"username": config.Env("DB_USERNAME"),
-				"password": config.Env("DB_PASSWORD"),
-				"sslmode":  "disable",
+			"mysql": map[string]any{
+				"host":     config.Env("DB_HOST", "127.0.0.1"),
+				"port":     config.Env("DB_PORT", 3306),
+				"database": config.Env("DB_DATABASE", "ofoq_db"),
+				"username": config.Env("DB_USERNAME", "admin"),
+				"password": config.Env("DB_PASSWORD", ""),
+				"charset":  "utf8mb4", // 👈 هذا هو السطر الذي سيحل المشكلة
+				"loc":      "Local",   // 👈 لضبط التوقيت المحلي
 				"singular": false,
 				"prefix":   "",
-				"schema":   config.Env("DB_SCHEMA", "public"),
 				"via": func() (driver.Driver, error) {
-					return postgresfacades.Postgres("postgres")
+					return mysqlfacades.Mysql("mysql")
 				},
 			},
 		},

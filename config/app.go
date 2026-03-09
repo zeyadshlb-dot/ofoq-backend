@@ -55,5 +55,9 @@ func init() {
 		// 32 character string, otherwise these encrypted strings
 		// will not be safe. Please do this before deploying an application!
 		"key": config.Env("APP_KEY", ""),
+
+		// Groq API Configuration
+		"groq_api_url": config.Env("GROQ_API_URL", "https://api.groq.com/openai/v1/chat/completions"),
+		"groq_api_key": config.Env("GROQ_API_KEY", ""),
 	})
 }
